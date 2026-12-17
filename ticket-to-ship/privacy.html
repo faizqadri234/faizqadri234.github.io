@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ticket-to-ship – Privacy Policy</title>
+<meta name="description" content="Privacy Policy for ticket-to-ship, a Claude Code plugin that turns Jira tickets into pull requests and test builds.">
+<link rel="icon" href="icon.png">
+<style>
+  :root { --ink: #e5e7eb; --muted: #9ca3af; --bg: #0f1623; --card: #111827; --line: #263042; --accent: #34d399; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 17px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); }
+  header { background: var(--card); border-bottom: 1px solid var(--line); padding: 28px 20px; text-align: center; }
+  header img { width: 80px; height: 80px; border-radius: 18px; }
+  header h1 { margin: 12px 0 0; font-size: 28px; }
+  main { max-width: 780px; margin: 0 auto; padding: 24px 20px 60px; }
+  h2 { margin-top: 34px; font-size: 21px; border-bottom: 2px solid var(--line); padding-bottom: 4px; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 15px; }
+  th, td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: var(--card); }
+  code { background: var(--card); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; font-size: 0.92em; }
+  a { color: var(--accent); }
+  .muted { color: var(--muted); }
+  footer { text-align: center; padding: 24px; color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+<header>
+  <img src="icon.png" alt="ticket-to-ship icon">
+  <h1>ticket-to-ship – Privacy Policy</h1>
+</header>
+<main>
+  <p class="muted">Effective date: 17 December 2026</p>
+
+  <p>This policy covers <strong>ticket-to-ship</strong>, a Claude Code plugin by <strong>Muhammad Faiz</strong>
+  (“we”, “us”), and the GitHub Actions workflows the plugin helps you install in your own repository.
+  Source: <a href="https://github.com/faizqadri234/ticket-to-ship">github.com/faizqadri234/ticket-to-ship</a>.</p>
+
+  <h2>1. Summary</h2>
+  <ul>
+    <li><strong>We collect nothing.</strong> We run no servers, receive no data, use no analytics or telemetry,
+      and have no access to your accounts, code, tickets or tokens.</li>
+    <li>The plugin is Markdown instructions for Claude Code. It contains no executable code, no hooks and no MCP servers.</li>
+    <li>Everything the pipeline does happens in <strong>your</strong> Claude Code, <strong>your</strong> GitHub repository and
+      <strong>your</strong> Jira and Slack workspaces, with <strong>your</strong> credentials.</li>
+  </ul>
+
+  <h2>2. What the plugin does on your computer</h2>
+  <p>When you run <code>/ticket-to-ship:setup</code> or <code>/ticket-to-ship:doctor</code>, Claude Code, with the
+  permissions you grant it:</p>
+  <ul>
+    <li>reads files in your repository and writes the workflow files, the check script and the prompt;</li>
+    <li>runs local commands such as your check command, <code>git</code>, and the GitHub CLI (<code>gh</code>) to read
+      settings, list secret <em>names</em> (never values) and, with your OK, turn on the “Allow GitHub Actions to
+      create pull requests” setting.</li>
+  </ul>
+  <p>You enter secrets yourself with <code>gh secret set</code>. Claude never sees them, and the plugin never asks for them.</p>
+
+  <h2>3. What the installed workflows do (in your GitHub Actions)</h2>
+  <p>When a Jira ticket with your trigger label is created, the workflows:</p>
+  <table>
+    <tr><th>Data</th><th>Read from</th><th>Sent to</th><th>Why</th></tr>
+    <tr><td>Ticket key, title, description (may contain names or emails if you write them there)</td><td>Your Jira site</td><td>Anthropic, through Claude Code with your token</td><td>So Claude can make the change</td></tr>
+    <tr><td>Your source code</td><td>Your GitHub repository</td><td>Anthropic, through Claude Code with your token</td><td>So Claude can make the change</td></tr>
+    <tr><td>Status changes, comments with run and PR links</td><td>The workflow</td><td>Your Jira site</td><td>To show progress on the ticket</td></tr>
+    <tr><td>Short status messages with links</td><td>The workflow</td><td>Your own Slack user (direct message), through Slack’s official GitHub Action</td><td>To notify you</td></tr>
+    <tr><td>Branch, pull request, build artifact</td><td>The workflow</td><td>Your GitHub repository</td><td>For you to review and test</td></tr>
+  </table>
+  <p>Each credential is used only with its own service: the Jira token with your Jira site, the Slack token with
+  Slack, the GitHub token with GitHub, and the Claude token with Anthropic. Nothing is sent to us or to anyone else.</p>
+
+  <h2>4. Third-party services</h2>
+  <p>Your use of Anthropic (Claude), Atlassian (Jira), Slack and GitHub is governed by their own terms and privacy
+  policies, under your own accounts. Build artifacts are kept by GitHub for 14 days, or as configured in your workflow.</p>
+
+  <h2>5. Retention</h2>
+  <p>We retain nothing, because we receive nothing. Data in your Jira, Slack and GitHub stays there under your
+  control. Delete the workflow files and the repository secrets to stop the pipeline completely.</p>
+
+  <h2>6. Children</h2>
+  <p>ticket-to-ship is a developer tool and is not intended for anyone under 18.</p>
+
+  <h2>7. Changes</h2>
+  <p>If this policy changes, we will update this page and the effective date above.</p>
+
+  <h2>8. Contact</h2>
+  <p>Muhammad Faiz · <a href="mailto:faizqadri234@gmail.com">faizqadri234@gmail.com</a></p>
+</main>
+<footer><a href="https://github.com/faizqadri234/ticket-to-ship">ticket-to-ship on GitHub</a> · <a href="../">Muhammad Faiz</a></footer>
+</body>
+</html>
