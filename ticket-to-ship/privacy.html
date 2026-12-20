@@ -46,7 +46,7 @@
   </ul>
 
   <h2>2. What the plugin does on your computer</h2>
-  <p>When you run <code>/ticket-to-ship:setup</code> or <code>/ticket-to-ship:doctor</code>, Claude Code, with the
+  <p>When you run <code>/ticket-to-ship:setup</code>, <code>/ticket-to-ship:doctor</code> or <code>/ticket-to-ship:status</code>, Claude Code, with the
   permissions you grant it:</p>
   <ul>
     <li>reads files in your repository and writes the workflow files, the agent prompts, the config, the helper scripts and the check script;</li>
@@ -67,6 +67,7 @@
     <tr><td>Specs, questions, labels, status changes, comments with run and PR links</td><td>The workflow</td><td>Your Jira site</td><td>To show progress on the ticket</td></tr>
     <tr><td>Short status messages with links, and the weekly report</td><td>The workflow</td><td>Your own Slack user (direct message) or the channel you configure, through Slack’s official GitHub Action</td><td>To notify you</td></tr>
     <tr><td>Branch, pull request with QA and review comments, build artifact, draft release</td><td>The workflow</td><td>Your GitHub repository</td><td>For you to review and test</td></tr>
+    <tr><td>Ticket keys, titles, statuses and links, in one pinned board issue (if you turn on the dashboard)</td><td>Your Jira site and GitHub repository</td><td>Your GitHub repository</td><td>To show the pipeline’s progress in one place</td></tr>
   </table>
   <p>Each credential is used only with its own service: the Jira token with your Jira site, the Slack token with
   Slack, the GitHub token with GitHub, and the Claude token with Anthropic. Nothing is sent to us or to anyone else.</p>
