@@ -30,7 +30,7 @@
   <h1>ticket-to-ship – Privacy Policy</h1>
 </header>
 <main>
-  <p class="muted">Effective date: 17 December 2026</p>
+  <p class="muted">Effective date: 20 December 2026</p>
 
   <p>This policy covers <strong>ticket-to-ship</strong>, a Claude Code plugin by <strong>Muhammad Faiz</strong>
   (“we”, “us”), and the GitHub Actions workflows the plugin helps you install in your own repository.
@@ -49,7 +49,7 @@
   <p>When you run <code>/ticket-to-ship:setup</code> or <code>/ticket-to-ship:doctor</code>, Claude Code, with the
   permissions you grant it:</p>
   <ul>
-    <li>reads files in your repository and writes the workflow files, the check script and the prompt;</li>
+    <li>reads files in your repository and writes the workflow files, the agent prompts, the config, the helper scripts and the check script;</li>
     <li>runs local commands such as your check command, <code>git</code>, and the GitHub CLI (<code>gh</code>) to read
       settings, list secret <em>names</em> (never values) and, with your OK, turn on the “Allow GitHub Actions to
       create pull requests” setting.</li>
@@ -57,14 +57,16 @@
   <p>You enter secrets yourself with <code>gh secret set</code>. Claude never sees them, and the plugin never asks for them.</p>
 
   <h2>3. What the installed workflows do (in your GitHub Actions)</h2>
-  <p>When a Jira ticket with your trigger label is created, the workflows:</p>
+  <p>When a Jira ticket with your trigger label is created, answered or approved, the agent workflows (BA, Dev, QA, review), and on demand or weekly the release-notes and PM-report workflows:</p>
   <table>
     <tr><th>Data</th><th>Read from</th><th>Sent to</th><th>Why</th></tr>
-    <tr><td>Ticket key, title, description (may contain names or emails if you write them there)</td><td>Your Jira site</td><td>Anthropic, through Claude Code with your token</td><td>So Claude can make the change</td></tr>
+    <tr><td>Ticket key, title, description and comments (may contain names or emails if you write them there)</td><td>Your Jira site</td><td>Anthropic, through Claude Code with your token</td><td>So the agents can write the spec, the change, tests and a review</td></tr>
+    <tr><td>For the weekly report: titles, statuses, labels and dates of your project’s tickets updated that week, and your repository’s pull requests</td><td>Your Jira site and GitHub repository</td><td>Anthropic, through Claude Code with your token</td><td>So the PM agent can summarise progress</td></tr>
+    <tr><td>Commit messages since the last release (only when you run release notes)</td><td>Your GitHub repository</td><td>Anthropic, through Claude Code with your token</td><td>To draft release notes</td></tr>
     <tr><td>Your source code</td><td>Your GitHub repository</td><td>Anthropic, through Claude Code with your token</td><td>So Claude can make the change</td></tr>
-    <tr><td>Status changes, comments with run and PR links</td><td>The workflow</td><td>Your Jira site</td><td>To show progress on the ticket</td></tr>
-    <tr><td>Short status messages with links</td><td>The workflow</td><td>Your own Slack user (direct message), through Slack’s official GitHub Action</td><td>To notify you</td></tr>
-    <tr><td>Branch, pull request, build artifact</td><td>The workflow</td><td>Your GitHub repository</td><td>For you to review and test</td></tr>
+    <tr><td>Specs, questions, labels, status changes, comments with run and PR links</td><td>The workflow</td><td>Your Jira site</td><td>To show progress on the ticket</td></tr>
+    <tr><td>Short status messages with links, and the weekly report</td><td>The workflow</td><td>Your own Slack user (direct message) or the channel you configure, through Slack’s official GitHub Action</td><td>To notify you</td></tr>
+    <tr><td>Branch, pull request with QA and review comments, build artifact, draft release</td><td>The workflow</td><td>Your GitHub repository</td><td>For you to review and test</td></tr>
   </table>
   <p>Each credential is used only with its own service: the Jira token with your Jira site, the Slack token with
   Slack, the GitHub token with GitHub, and the Claude token with Anthropic. Nothing is sent to us or to anyone else.</p>
